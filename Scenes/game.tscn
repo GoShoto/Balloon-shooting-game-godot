@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3 uid="uid://ckw5f28y0gqwt"]
+
+[ext_resource type="Script" uid="uid://c07o85jf8k4bo" path="res://Falling Balloon/Scripts/game.gd" id="1_pulbr"]
+[ext_resource type="Texture2D" uid="uid://bcddfvpxijbgm" path="res://Assets/back.png" id="1_s2icw"]
+[ext_resource type="PackedScene" uid="uid://iv2je7aff1s1" path="res://Falling Balloon/Scenes/gun.tscn" id="3_l7sfo"]
+[ext_resource type="AudioStream" uid="uid://dw2louvdmdryy" path="res://Assets/gun_firing.wav" id="4_c2h13"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_l7sfo"]
+b = Vector2(1154, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7sfo"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2h13"]
+bg_color = Color(7.9897045e-06, 0.32893246, 0.88767964, 1)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_pulbr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(578, 323.5)
+scale = Vector2(2.9947917, 2.7041667)
+texture = ExtResource("1_s2icw")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.7
+autostart = true
+
+[node name="Gun" parent="." instance=ExtResource("3_l7sfo")]
+position = Vector2(550, 619)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, 648)
+shape = SubResource("SegmentShape2D_l7sfo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer"]
+offset_left = 839.0
+offset_top = 19.0
+offset_right = 1070.0
+offset_bottom = 46.0
+theme_override_styles/background = SubResource("StyleBoxFlat_l7sfo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c2h13")
+max_value = 10.0
+show_percentage = false
+
+[node name="Score" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.56854075, 0.20903048, 1)
+theme_override_font_sizes/font_size = 42
+text = "0"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_c2h13")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
